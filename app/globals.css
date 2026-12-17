@@ -1,0 +1,523 @@
+@import "tailwindcss";
+
+/* The site is light-only (ThemeProvider forces light), so dark: must follow the .dark class, not the OS setting. */
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #fafafa;
+  --foreground: #0B1B3A; /* Ink */
+  --card: #ffffff;
+  --card-foreground: #0B1B3A;
+  --border: #e5e7eb;
+  --muted: #F4F6FA; /* Fog */
+  --muted-foreground: #3A5690; /* Deep blue */
+  --brand-blue: #1D63E0;
+  --primary: #FF7A1A;
+  --primary-foreground: #0B1B3A; /* Ink */
+  --popover: #ffffff;
+  --popover-foreground: #0B1B3A;
+}
+
+/* Dark mode disabled - values match light mode */
+.dark {
+  --background: #fafafa;
+  --foreground: #0B1B3A;
+  --card: #ffffff;
+  --card-foreground: #0B1B3A;
+  --border: #e5e7eb;
+  --muted: #F4F6FA;
+  --muted-foreground: #3A5690;
+  --brand-blue: #1D63E0;
+  --primary: #FF7A1A;
+  --primary-foreground: #0B1B3A;
+  --popover: #ffffff;
+  --popover-foreground: #0B1B3A;
+}
+
+@theme {
+  --font-sans: var(--font-dm-sans), sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-brand-blue: var(--brand-blue);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Few global improvements (Might need to delete later) */
+
+h1, h2 {
+  font-weight: 700; /* Bold (Headline) */
+}
+
+h3, h4, h5, h6 {
+  font-weight: 500; /* Medium (Subhead) */
+}
+
+.header-nav a,
+.header-nav button span {
+  font-weight: 500;
+}
+
+/* Accent brand text */
+.text-gradient {
+  color: #FF7A1A;
+}
+
+.btn-primary {
+  background: #FF7A1A;
+  color: #0B1B3A; /* Ink */
+  font-weight: 700;
+  border-radius: 9999px;
+  padding: 10px 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: #e66a15;
+}
+
+.btn-alt {
+  background: #ffffff;
+  color: #0B1B3A;
+  border: 1.5px solid #e5e7eb;
+  font-weight: 700;
+  border-radius: 9999px;
+  padding: 10px 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.btn-alt:hover {
+  border-color: #9ca3af;
+  background: #f9fafb;
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, #FF7A1A 0%, #ff5a00 100%);
+  color: #0B1B3A; /* Ink */
+  font-weight: 700;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c8d9ed;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FF7A1A;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+/* Solid soft color card matching Cursor */
+.gemini-card {
+  @apply bg-card border border-border/80 shadow-sm;
+}
+
+/* Global Focus Styles for Accessibility */
+a:focus-visible, 
+button:focus-visible, 
+[role="button"]:focus-visible, 
+[tabindex="0"]:focus-visible {
+  outline: 2px solid var(--primary) !important;
+  outline-offset: 2px !important;
+}
+
+/* WCAG AA: brand orange (#FF7A1A) fails contrast as text on light surfaces.
+   Product decision: use brand orange everywhere, including on light surfaces. */
+:root {
+  --primary-text: #FF7A1A;
+}
+.text-primary {
+  color: var(--primary-text);
+}
+.bg-foreground .text-primary,
+.bg-black .text-primary,
+[class*="bg-[#0"] .text-primary,
+[class*="bg-[#1"] .text-primary,
+[class*="bg-slate-9"] .text-primary,
+[class*="bg-neutral-9"] .text-primary,
+[class*="bg-gray-9"] .text-primary {
+  color: var(--primary);
+}
+
+/* Iconography Guidelines */
+svg.lucide {
+  stroke-width: 1.8px !important;
+}
+
+/* Hyperlinks in prose / article content matching tutorial pages */
+.prose a:not([class*="btn"]) {
+  color: #2563eb !important;
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.prose a:not([class*="btn"]):hover {
+  color: #1d4ed8 !important;
+}
+
+/* Yellow document highlight styling for draft/unapproved content across light & dark mode */
+mark {
+  background-color: #FFF2A8 !important;
+  color: #3D3300 !important;
+  border: 1px solid #E6D885 !important;
+  padding: 1px 4px !important;
+  border-radius: 4px !important;
+}
+
+/* Skip style/layout work for below-the-fold home sections until scrolled near.
+   First two sections (portal + context gap) stay eager. */
+.home-clean > section:nth-child(n + 3),
+.home-clean > div > section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+
+/* ── Home page · mobile-only clean layout (scoped to <main class="home-clean">) ── */
+@media (max-width: 767px) {
+  .home-clean > section {
+    padding-block: 2rem;
+  }
+
+  /* Drop the blue frame + white panel; let content sit on the page */
+  .home-clean .section-card {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .home-clean .section-card > div > div {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  /* Headings: tighter, no eyebrow, short subtitle */
+  .home-clean .section-heading {
+    margin-bottom: 1.5rem;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .home-clean .section-heading > :not(h2):not(p):not(div),
+  .home-clean .section-heading > div > span {
+    display: none;
+  }
+  .home-clean .section-heading h2 {
+    font-size: 1.75rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.625rem;
+  }
+  .home-clean .section-heading p {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  /* Cards: lighter, text-first, no decorative illustration canvases */
+  .home-clean .gemini-card {
+    border-radius: 1.25rem;
+    box-shadow: none;
+  }
+  .home-clean .gemini-card > [class*="min-h-[200px]"],
+  .home-clean .gemini-card > [class*="h-[240px]"] {
+    display: none;
+  }
+  .home-clean .gemini-card[class*="min-h-[400px]"] {
+    min-height: 0;
+  }
+  .home-clean .gemini-card [class*="p-8"],
+  .home-clean .gemini-card [class*="p-10"] {
+    padding: 1.25rem;
+  }
+  .home-clean .gemini-card [class*="text-center"] {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .home-clean .gemini-card h3 {
+    font-size: 1.125rem;
+  }
+
+  /* Role cards: phones use a swipe row (DiscoverRoleSection), desktop grid is hidden */
+
+  /* Safety net: nothing on the home page may scroll sideways */
+  .home-clean {
+    overflow-x: clip;
+    max-width: 100vw;
+  }
+}
+
+/* ── Home hero (PortalStartSection) animations ── */
+@keyframes hero-mascot-listen {
+  50% {
+    transform: translateY(-4px) scale(0.82);
+  }
+}
+@keyframes hero-caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes hero-shake {
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-motion {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* iOS Safari zooms the page when a focused field has font-size < 16px */
+@supports (-webkit-touch-callout: none) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* Horizontal swipe rows: keep scrolling, hide the scrollbar */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Entrance animation that runs from CSS alone, so content is never hidden while JS loads. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none;
+  }
+}
+
+/* Home carousel: cross-fade between slides with CSS only. */
+@keyframes carousel-text-in {
+  from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes carousel-text-out {
+  from { opacity: 1; transform: none; filter: blur(0); }
+  to { opacity: 0; transform: translateY(-10px); filter: blur(4px); }
+}
+@keyframes carousel-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes carousel-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes carousel-zoom { from { transform: scale(1.6); } to { transform: scale(2); } }
+
+.carousel-text-in { animation: carousel-text-in 0.5s ease-out both; }
+.carousel-text-out { animation: carousel-text-out 0.5s ease-out both; pointer-events: none; }
+.carousel-fade-in { animation: carousel-fade-in 0.8s ease-in-out both; }
+.carousel-fade-out { animation: carousel-fade-out 0.8s ease-in-out both; pointer-events: none; }
+.carousel-zoom { animation: carousel-zoom 12s linear both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-text-in, .carousel-text-out, .carousel-fade-in, .carousel-fade-out, .carousel-zoom {
+    animation: none;
+  }
+}
+
+/* ── News bar above the header (components/layout/NewsTicker.jsx) ── */
+.news-ticker {
+  --news-speed: 40s;
+  --news-accent: #2563eb;
+  position: relative;
+  width: 100%;
+  text-align: left;
+}
+.news-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 500 10.5px var(--font-mono, ui-monospace, monospace);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #475569;
+}
+.news-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--news-accent);
+}
+.news-dot::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--news-accent);
+  opacity: 0;
+  animation: news-ring 2.4s ease-out infinite;
+}
+@keyframes news-ring {
+  0% { transform: scale(0.4); opacity: 0.8; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+.news-close {
+  display: grid;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 10px;
+  color: #94a3b8;
+  transition: color 0.2s, background 0.2s;
+}
+.news-close:hover { color: #0f172a; background: rgba(15, 23, 42, 0.06); }
+.news-close:focus-visible,
+.news-item:focus-visible { outline: 2px solid var(--news-accent); outline-offset: 2px; }
+.news-item {
+  color: #1e293b;
+  font-weight: 500;
+  text-decoration: none;
+}
+.news-arrow { margin-inline-start: 8px; color: #64748b; transition: transform 0.25s ease; }
+a.news-item:hover .news-arrow { transform: translateX(3px); color: #ff7a1a; }
+[dir="rtl"] a.news-item:hover .news-arrow { transform: translateX(-3px); }
+a.news-item:hover,
+a.news-item:hover b { color: #ff7a1a; }
+a.news-item:hover .news-text {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.news-ticker:hover .news-rail,
+.news-ticker:focus-within .news-rail { animation-play-state: paused; }
+
+/* Slim full-width bar above the header, scrolls sideways */
+.news-ticker {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  gap: 14px;
+  /* Same left/right gutter as the header, so logo and bar line up */
+  --news-gutter: 16px;
+  padding-left: max(var(--news-gutter), calc((100% - 1600px) / 2 + var(--news-gutter)));
+  padding-right: max(
+    calc(var(--news-gutter) - 8px),
+    calc((100% - 1600px) / 2 + var(--news-gutter) - 8px)
+  );
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+@media (min-width: 1280px) { .news-ticker { --news-gutter: 24px; } }
+@media (min-width: 1536px) { .news-ticker { --news-gutter: 32px; } }
+.news-ticker .news-label { height: 20px; padding-right: 14px; border-right: 1px solid #cbd5e1; }
+.news-ticker .news-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+}
+.news-ticker .news-rail {
+  display: flex;
+  align-items: center;
+  width: max-content;
+}
+/* Scrolling starts only once the loop is measured, so the speed never changes mid-run. */
+.news-ticker[data-ready] .news-rail {
+  animation: news-x var(--news-speed) linear infinite;
+}
+/* Set by the inline script in app/layout.js when the visitor dismissed the bar. */
+html.news-dismissed .news-ticker { display: none; }
+@keyframes news-x { to { transform: translateX(var(--news-shift, -50%)); } }
+.news-ticker .news-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 28px;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+.news-sep {
+  width: 5px;
+  height: 5px;
+  flex: none;
+  transform: rotate(45deg);
+  background: #ff7a1a;
+}
+@media (max-width: 480px) {
+  .news-ticker { height: 38px; gap: 10px; }
+  .news-ticker .news-label { padding-right: 10px; }
+  .news-ticker .news-item { padding: 0 20px; font-size: 13.5px; }
+}
+
+/* Reduced motion: no auto-scroll, visitors scroll by hand */
+@media (prefers-reduced-motion: reduce) {
+  .news-rail { animation: none !important; }
+  .news-ticker .news-viewport { overflow-x: auto; scrollbar-width: none; }
+  .news-dot::before { animation: none; }
+}

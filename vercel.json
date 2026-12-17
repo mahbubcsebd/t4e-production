@@ -1,0 +1,16 @@
+{
+  "buildCommand": "npm run build",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "t4e-pi.vercel.app" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    }
+  ],
+  "redirects": [
+    { "source": "/pricing", "destination": "/price/", "permanent": true },
+    { "source": "/pricing/", "destination": "/price/", "permanent": true },
+    { "source": "/:lang(es|fr|de|it|id|tr|vi|da|sv|fi|bg|ru|hr|el|ja|zh|ko|ar|bn|pt|nl|uk|ro|hi|hu|ms|fil|hy)/pricing", "destination": "/:lang/price/", "permanent": true },
+    { "source": "/:lang(es|fr|de|it|id|tr|vi|da|sv|fi|bg|ru|hr|el|ja|zh|ko|ar|bn|pt|nl|uk|ro|hi|hu|ms|fil|hy)/pricing/", "destination": "/:lang/price/", "permanent": true }
+  ]
+}

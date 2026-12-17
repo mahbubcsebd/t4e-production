@@ -1,0 +1,55 @@
+# Think4Ever
+
+> Think4Ever turns an idea or an existing codebase into a living blueprint: architecture, workflows, dependencies and business rules that people review and AI coding agents follow. Spec-driven AI development and codebase visualization, with a free plan (500 credits, no card required).
+
+Works with Claude Code, Codex, Cursor and other MCP-compatible coding agents through Think MCP.
+
+## Product
+- [Home](https://think4ever.com/): what Think4Ever does and how to start
+- [How it works](https://think4ever.com/how-it-works/): from code or intent to a living blueprint
+- [Code to Design](https://think4ever.com/code-to-design/): visualize any codebase, architecture diagrams from code
+- [Design to Code](https://think4ever.com/design-to-code/): spec-driven development for Claude Code, Codex and Cursor
+- [Integrations](https://think4ever.com/integrations/): Think MCP and supported coding agents
+- [Pricing](https://think4ever.com/price/): start free, pay for what you use, no subscription
+- [Security](https://think4ever.com/security/): repository access, human review, private deployment
+- [FAQ](https://think4ever.com/faq/)
+
+## Guides
+- [Move your Rocket.new app to Think4Ever](https://think4ever.com/tutorials/move-your-rocket-app-to-think4ever/): Rocket.new closes on Dec 31, 2026; export from Rocket.new, publish with HTTPS, keep your Supabase data
+- [Move your Anything (formerly Create) app to Think4Ever](https://think4ever.com/tutorials/move-your-anything-app-to-think4ever/): Anything is shutting down (hosted apps go offline Jan 4, 2027); export an Anything app (pages, functions, Postgres records), connect your own Neon database and publish it with HTTPS, hosted on Think4Ever
+- [Post-Quantum Security Migration](https://think4ever.com/tutorials/post-quantum-security-migration/): find quantum-vulnerable cryptography in your code, plan the move to ML-KEM and ML-DSA, and review the converted code
+- [Turn existing code into a living blueprint](https://think4ever.com/tutorials/turn-existing-code-into-a-living-blueprint/)
+- [Make vibe-coded applications production ready](https://think4ever.com/tutorials/make-vibe-coded-applications-production-ready/)
+
+## Compare
+- [Think4Ever vs AI app builders](https://think4ever.com/compare/ai-app-builders/): capability comparison with Bolt, Lovable, Emergent, Vercel v0, Rocket.new and Replit, verified against each company's own website on Dec 9, 2026
+
+## Articles
+- [The living blueprint as a system of record for AI-built software](https://think4ever.com/blog/the-living-blueprint-as-a-system-of-record-for-ai-built-software/)
+- [Blog index](https://think4ever.com/blog/)
+- [Customers](https://think4ever.com/customers/)
+
+## Showcase
+- [Built with Think4Ever](https://think4ever.com/showcase/): apps people have built on Think4Ever, with live links
+- [Plazo](https://think4ever.com/showcase/plazo/): tracks health insurer deadlines in Colombia
+- [Ruta del trámite](https://think4ever.com/showcase/ruta-del-tramite/): guide for a stalled health procedure
+- [Luden](https://think4ever.com/showcase/luden/): turns a class whiteboard into a four-level learning race
+- [HumanTwin](https://think4ever.com/showcase/humantwin/): virtual heart and circulation lab
+
+## Optional
+- [Spanish site](https://think4ever.com/es/)
+- [French site](https://think4ever.com/fr/)
+- [German site](https://think4ever.com/de/)
+- [Italian site](https://think4ever.com/it/)
+- [Indonesian site](https://think4ever.com/id/)
+- [Turkish site](https://think4ever.com/tr/)
+- [Vietnamese site](https://think4ever.com/vi/)
+- [Portuguese site](https://think4ever.com/pt/)
+- [Danish site](https://think4ever.com/da/)
+- [Swedish site](https://think4ever.com/sv/)
+- [Finnish site](https://think4ever.com/fi/)
+- [Bulgarian site](https://think4ever.com/bg/)
+- [Japanese site](https://think4ever.com/ja/)
+- [Korean site](https://think4ever.com/ko/)
+- [Arabic site](https://think4ever.com/ar/)
+- [Sitemap](https://think4ever.com/sitemap.xml)
