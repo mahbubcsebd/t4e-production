@@ -6,7 +6,7 @@ Next.js 16.3.1 (App Router), React 19, JavaScript (jsconfig), Tailwind v4, shadc
 
 ## Commands
 - dev: npm run dev
-- build: npm run build (static export to out/; upload out/ incl. hidden .htaccess; keep --webpack: Turbopack randomly fails on Google Fonts URLs)
+- build: npm run build (static export to out/; upload out/ incl. hidden .htaccess; keeps --webpack; fonts are self-hosted via @fontsource-variable, never add next/font/google (it broke the Cloudflare build))
 - lint: npx eslint <files>
 - test: app has none; scripts: npm run test:scripts
 - i18n:check: translation parity vs en (keys, placeholders, md tags, wiring)

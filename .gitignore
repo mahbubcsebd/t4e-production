@@ -54,3 +54,6 @@ HANDOFF.md
 
 # analytics and SEO reports (contain visitor data)
 /reports/
+
+# wrangler local state
+.wrangler/
