@@ -1,4 +1,4 @@
-# Cloudflare Pages redirects. Mirrors public/.htaccess (Apache) - keep both in sync.
+# Cloudflare redirects. Mirrors public/.htaccess (Apache) - keep both in sync.
 /pricing                /price/   301
 /pricing/               /price/   301
 /en/pricing             /price/   301
