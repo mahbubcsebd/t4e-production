@@ -32,6 +32,7 @@ Next.js 16.3.1 (App Router), React 19, JavaScript (jsconfig), Tailwind v4, shadc
 <!-- claude-kit:setup v1 -->
 - Home hero news ticker: copy in dictionaries (newsTicker.items, **bold** = orange word), variant/storage key in lib/newsTicker.js, component in components/layout/NewsTicker.jsx.
 - Showcase (/showcase/, en+es): apps in lib/showcase/apps.js (add a record + screenshot in public/images/showcase/), copy in lib/i18n/showcaseTranslations.js, settings in lib/showcase/config.js. Sitemap picks new apps up automatically; add to public/llms.txt by hand.
+- Hosting redirects/headers live in two places: public/.htaccess (Apache) and public/_redirects + public/_headers (Cloudflare Pages); change both.
 - /compare/ai-app-builders/ = hand-written static HTML in public/compare/ (EN only; listed in app/sitemap.js + public/llms.txt by hand). public/.htaccess has www->apex and /tutorials/ -> /resources/ redirects.
 - First-visit language detection: components/layout/LangAutoRedirect.jsx (inline script on "/" only; saved choice > IP country via api.country.is (cached 24h, 1.5s timeout) > time zone map > English; browser language ignored). Country -> lang map in lib/i18n/countryLangs.js, time zone map in that file; only enabled langs are used.
 - Header language picker: components/layout/LanguageCombobox.jsx (searchable popover; order = LOCALES order in lib/i18n/config.js = portal order; keys uiLabels.searchLanguage/noLanguageFound).

@@ -1,0 +1,36 @@
+# Cloudflare Pages redirects. Mirrors public/.htaccess (Apache) - keep both in sync.
+/pricing                /price/   301
+/pricing/               /price/   301
+/en/pricing             /price/   301
+/en/pricing/            /price/   301
+/en                     /         301
+/en/                    /         301
+/tutorials              /resources/   301
+/tutorials/             /resources/   301
+/docs/onboarding.html            /docs/onboarding/            301
+/docs/production_hardening.html  /docs/production_hardening/  301
+
+# Placeholder rules
+/en/*                   /:splat                 301
+/:lang/pricing          /:lang/price/           301
+/:lang/pricing/         /:lang/price/           301
+/:lang/tutorials        /:lang/resources/       301
+/:lang/tutorials/       /:lang/resources/       301
+
+# Duplicate blog slugs
+/blog/context-is-not-intent /blog/the-living-blueprint-as-a-system-of-record-for-ai-built-software/ 301
+/:lang/blog/context-is-not-intent /:lang/blog/the-living-blueprint-as-a-system-of-record-for-ai-built-software/ 301
+/blog/context-is-not-intent/ /blog/the-living-blueprint-as-a-system-of-record-for-ai-built-software/ 301
+/:lang/blog/context-is-not-intent/ /:lang/blog/the-living-blueprint-as-a-system-of-record-for-ai-built-software/ 301
+/blog/the-living-blueprint-system-of-record /blog/the-living-blueprint-as-a-system-of-record-for-ai-built-software/ 301
+/:lang/blog/the-living-blueprint-system-of-record /:lang/blog/the-living-blueprint-as-a-system-of-record-for-ai-built-software/ 301
+/blog/the-living-blueprint-system-of-record/ /blog/the-living-blueprint-as-a-system-of-record-for-ai-built-software/ 301
+/:lang/blog/the-living-blueprint-system-of-record/ /:lang/blog/the-living-blueprint-as-a-system-of-record-for-ai-built-software/ 301
+/blog/one-spec-every-agent-think4ever-mcp /blog/one-spec-every-agent-unifying-the-agentic-developer-ecosystem-via-think4ever-and-mcp/ 301
+/:lang/blog/one-spec-every-agent-think4ever-mcp /:lang/blog/one-spec-every-agent-unifying-the-agentic-developer-ecosystem-via-think4ever-and-mcp/ 301
+/blog/one-spec-every-agent-think4ever-mcp/ /blog/one-spec-every-agent-unifying-the-agentic-developer-ecosystem-via-think4ever-and-mcp/ 301
+/:lang/blog/one-spec-every-agent-think4ever-mcp/ /:lang/blog/one-spec-every-agent-unifying-the-agentic-developer-ecosystem-via-think4ever-and-mcp/ 301
+/blog/think-design-redefining-ai-coding-harness /blog/white-paper-think-design-redefining-the-ai-coding-harness-for-enterprise-software-development/ 301
+/:lang/blog/think-design-redefining-ai-coding-harness /:lang/blog/white-paper-think-design-redefining-the-ai-coding-harness-for-enterprise-software-development/ 301
+/blog/think-design-redefining-ai-coding-harness/ /blog/white-paper-think-design-redefining-the-ai-coding-harness-for-enterprise-software-development/ 301
+/:lang/blog/think-design-redefining-ai-coding-harness/ /:lang/blog/white-paper-think-design-redefining-the-ai-coding-harness-for-enterprise-software-development/ 301
